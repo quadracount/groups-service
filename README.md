@@ -81,3 +81,7 @@ pnpm start:dev
 ```
 
 Antes de hacer push: `pnpm run lint && pnpm test && pnpm build`.
+
+## Tests
+
+`pnpm test` corre los tests con coverage y falla si queda bajo 80% de líneas (sin contar `main.ts`). `src/app.integration.spec.ts` levanta el servicio completo contra un MongoDB y un RabbitMQ reales con Testcontainers, así que necesita Docker. balances-service se reemplaza por un servidor gRPC falso que responde los saldos que pide cada test.
