@@ -18,12 +18,16 @@ const config: Config = {
     '^.+\\.(t|j)s$': 'ts-jest',
   },
   moduleNameMapper: pathsToModuleNameMapper(paths, { prefix: '<rootDir>/' }),
+  // main.ts solo arranca el servidor y proto-types.ts solo tiene tipos
   collectCoverageFrom: [
-    'src/**/*.(t|j)s',
-    'libs/**/*.(t|j)s',
-    'apps/**/*.(t|j)s',
+    'src/**/*.ts',
+    '!src/main.ts',
+    '!src/**/*.spec.ts',
+    '!src/groups/proto-types.ts',
   ],
   coverageDirectory: './coverage',
+  coverageReporters: ['text-summary', 'text'],
+  coverageThreshold: { global: { lines: 80, statements: 80 } },
   testEnvironment: 'node',
 };
 
